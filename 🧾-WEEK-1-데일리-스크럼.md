@@ -6,7 +6,7 @@
 | 김재혁 | https://github.com/jaehyeok-code | jaehyeok.ethan@gmail.com |
 | 김영민 | https://github.com/roode1017 | roode1017@naver.com |
 | 김원중 | https://github.com/wjkim9 | kin9216@naver.com |
-| 최휘 | https//github.com/hwichoi0317 | chowko@naver.com |
+| 최휘 | https://github.com/hwichoi0317 | chowko@naver.com |
 
 
 ## 미팅 (오전, 오후)
