@@ -49,23 +49,24 @@ https://github.com/orgs/MLB-FPL/repositories
 
 | 팀원명   | 개발환경                                                                 | OS         | IntelliJ | PC 사양                                |
 |--------|--------------------------------------------------------------------------|------------|----------|----------------------------------------|
-| 김재현  | 언어: Java 17<br>IDE: IntelliJ, VSCode<br>node: 22.17.0<br>형상관리: Github | M4 MacOS   | Ultimate | ram : 24GB<br>ssd : 1TB                |
+| 박상화  | 언어: Java 17<br>IDE: IntelliJ, VSCode<br>node: 22.17.0<br>형상관리: Github | M4 MacOS   | Ultimate | ram : 24GB<br>ssd : 1TB                |
 | 김재혁  | 언어: Java 17<br>IDE: IntelliJ, VSCode<br>형상관리: Github                 | Intel MacOS| Ultimate | RAM: 32GB,<br>SSD: 1TB                 |
 | 김영민  | 언어: Java : 17<br>IDE: vscode, intellij<br>node : 22.14<br>형상관리: Github | Windows 11 | Ultimate | RAM : 16GB<br>SSD : 256GB +500GB 추가 예정 |
-| 김원중  | 언어 : java : 17<br>IDE : VS Code 1.101.2, IntelliJ 2025.1.3<br>Node : 22.17.0<br>형상관리 : Github | M4 MacOS   | Ultimate | RAM :24GB<br>SSD : 512GB              |
-| 최 휘  | 언어 : Java 17.0.15<br>IDE : IntelliJ 2025.1.2, VS Code 1.101.2<br>Node : v22.17.0 | M1 MacOS   | Ultimate | RAM : 8GB<br>SSG : 512GB              |
-|
+| 김동현  | 언어 : java : 17<br>IDE : VS Code 1.101.2, IntelliJ 2025.1.3<br>Node : 22.17.0<br>형상관리 : Github | M4 MacOS   | Ultimate | RAM :24GB<br>SSD : 512GB              |
+| 정호종  | 언어 : Java 17.0.15<br>IDE : IntelliJ 2025.1.2, VS Code 1.101.2<br>Node : v22.17.0 | M1 MacOS   | Ultimate | RAM : 8GB<br>SSG : 512GB              |
+
 
 
 ## 과제
 
 | 팀원 | 할 일 |
 | --- | --- |
-| 김재현 | **팀 공용 스페이스, 레포지토리별 Github Project 생성 (프로젝트 관리), react install test** |
+| 하민성 | **팀 공용 스페이스, 레포지토리별 Github Project 생성 (프로젝트 관리), react install test** |
 | 김재혁 | React 세팅 및 테스트, Git 컨벤션 자료 정리 |
 | 김영민 | 환경 세팅, 이론 프로젝트 이해  |
-| 김원중 | Node 설치, React 테스트,Intellij Ultimate로 변경 |
-| 최휘 | Node 설치, React 테스트 |
+| 김동현 | Node 설치, React 테스트,Intellij Ultimate로 변경 |
+| 박상화 | Node 설치, React 테스트 |
+| 정호종 | Node 설치, React Install Test |
 
 
 ## 아이디어 추천
