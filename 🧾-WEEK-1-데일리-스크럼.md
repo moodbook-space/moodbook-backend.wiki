@@ -2,12 +2,12 @@
 
 | 팀원명 | 링크 | 메일주소 |
 | --- | --- | --- |
-| 박상화 | https://github.com/iamsage9346 | iamsage9346@gmail.com |
+| 김재현 | https://github.com/Kim-Jaehyun0328 | j2ss2002@naver.com |
 | 김재혁 | https://github.com/jaehyeok-code | jaehyeok.ethan@gmail.com |
-| 김영민 | https://github.com/roode1017 | roode1017@soongsil.ac.kr |
-| 김동현 | https://github.com/Kimdonghyeon6306 | dhok324@naver.com |
-| 정호종 | https://github.com/LteFroggy | zac0328@gmail.com |
-| 하민성 | https://github.com/codesche | codesche@gmail.com |
+| 김영민 | https://github.com/roode1017 | roode1017@naver.com |
+| 김원중 | https://github.com/wjkim9 | kin9216@naver.com |
+| 최휘 | https//github.com/hwichoi0317 | chowko@naver.com |
+
 
 ## 미팅 (오전, 오후)
 
@@ -16,11 +16,9 @@
 
 ## MoodBook 팀 공용 스페이스 링크
 
-[https://www.notion.so/quiettcoding/MoodBook-Secret-Space-225de3f7e3a8809f9f05de9aa60d0879?pvs=13](https://www.notion.so/MoodBook-Secret-Space-225de3f7e3a8809f9f05de9aa60d0879?pvs=21)
-
 ## Github Organization 프로젝트 + Github Wiki 생성
 
-https://github.com/orgs/moodbook-space/repositories
+https://github.com/orgs/MLB-FPL/repositories
 
 - frontend repository
 - backend repository
@@ -39,9 +37,6 @@ https://github.com/orgs/moodbook-space/repositories
 
 ## 참고 정보
 
-- Bio-RESEARCH ai
-    - https://bio-research.ai/
-    - 독서 키워드… - TreeMap
 
 ## 개발 환경
 
