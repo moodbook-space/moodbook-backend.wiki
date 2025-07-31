@@ -54,6 +54,7 @@ https://github.com/orgs/MLB-FPL/repositories
 | 김영민  | 언어: Java : 17<br>IDE: vscode, intellij<br>node : 22.14<br>형상관리: Github | Windows 11 | Ultimate | RAM : 16GB<br>SSD : 256GB +500GB 추가 예정 |
 | 김동현  | 언어 : java : 17<br>IDE : VS Code 1.101.2, IntelliJ 2025.1.3<br>Node : 22.17.0<br>형상관리 : Github | M4 MacOS   | Ultimate | RAM :24GB<br>SSD : 512GB              |
 | 정호종  | 언어 : Java 17.0.15<br>IDE : IntelliJ 2025.1.2, VS Code 1.101.2<br>Node : v22.17.0 | M1 MacOS   | Ultimate | RAM : 8GB<br>SSG : 512GB              |
+| 하민성  | 언어: Java 17<br>IDE: IntelliJ, VSCode<br>node: 22.16.0<br>형상관리: Github | M2 MacOS   | Ultimate | RAM: 16GB<br>SSG: 512GB               |
 
 
 
