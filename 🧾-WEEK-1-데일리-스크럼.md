@@ -2,12 +2,12 @@
 
 | 팀원명 | 링크 | 메일주소 |
 | --- | --- | --- |
-| 김재현 | https://github.com/Kim-Jaehyun0328 | j2ss2002@naver.com |
+| 박상화 | https://github.com/iamsage9346 | iamsage9346@gmail.com |
 | 김재혁 | https://github.com/jaehyeok-code | jaehyeok.ethan@gmail.com |
-| 김영민 | https://github.com/roode1017 | roode1017@naver.com |
-| 김원중 | https://github.com/wjkim9 | kin9216@naver.com |
-| 최휘 | https://github.com/hwichoi0317 | chowko@naver.com |
-
+| 김영민 | https://github.com/roode1017 | roode1017@soongsil.ac.kr |
+| 김동현 | https://github.com/Kimdonghyeon6306 | dhok324@naver.com |
+| 정호종 | https://github.com/LteFroggy | zac0328@gmail.com |
+| 하민성 | https://github.com/codesche | codesche@gmail.com |
 
 ## 미팅 (오전, 오후)
 
@@ -16,7 +16,11 @@
 
 ## MoodBook 팀 공용 스페이스 링크
 
+[https://www.notion.so/quiettcoding/MoodBook-Secret-Space-225de3f7e3a8809f9f05de9aa60d0879?pvs=13](https://www.notion.so/MoodBook-Secret-Space-225de3f7e3a8809f9f05de9aa60d0879?pvs=21)
+
 ## Github Organization 프로젝트 + Github Wiki 생성
+
+https://github.com/orgs/moodbook-space/repositories
 
 https://github.com/orgs/MLB-FPL/repositories
 
@@ -37,6 +41,9 @@ https://github.com/orgs/MLB-FPL/repositories
 
 ## 참고 정보
 
+- Bio-RESEARCH ai
+    - https://bio-research.ai/
+    - 독서 키워드… - TreeMap
 
 ## 개발 환경
 
@@ -64,13 +71,54 @@ https://github.com/orgs/MLB-FPL/repositories
 ## 아이디어 추천
 
 
+1. 밀리의 서재 - 자체 AI 
+2. open ai api 사용 (동현님)
+3. 네이버 실시간 검색어 - 감정 키워드
+4. 스포티파이, 넷플릭스 (상화님)
+    1. 금요일, 집중할 시간
+        1. 감정 정리
+        2. 슬라이드 형태
+    2. 상단 메뉴
+        1. 실시간 검색어
+        2. 감정
+5. 재혁님 아이디어
+    1. GPT 아이디어
+        1. 내가 읽어야 하는 책 자연어로 추천해줘
+        2. 연동 
+6. Main 화면
+    1. 스포티파이 UI 참고
+    2. 링크
+        1. https://open.spotify.com/
+
+
 ## 상화님 작성하신 내용 (필드명)
 
+```markdown
+| 필드명               | 설명                                   |
+| ----------------- | ------------------------------------ |
+| titleInfo     | 도서 제목                                |
+| authorInfo    | 저자명                                  |
+| pubInfo       | 출판사                                  |
+| pubYearInfo   | 출판연도                                 |
+| isbn          | ISBN                                 |
+| classNo       | KDC(한국십진분류법) 분류 번호                   |
+| regDate       | 국립중앙도서관 등록일                          |
+| nation        | 출판 국가                                |
+| mediaName     | 자료 유형 (도서, 전자책 등)                    |
+| vol           | 권/호 정보 (있는 경우)                       |
+| controlNo     | 국립중앙도서관 고유 제어 번호                     |
+| docType       | 문서 유형 (단행본, 연속간행물 등)                 |
+| publisher     | 출판사 이름 (pubInfo와 유사하지만 더 상세한 경우도 있음) |
+| subject       | 주제어 (주제분류)                           |
+| originalTitle | 원제 (번역서의 경우)                         |
+| language      | 언어 정보                                |
+| location      | 자료 위치 (국내외 여부)                       |
+```
 
 
 ## 메인 서비스 및 진행내용 정리
 
-# MLB 프로젝트 - 팀원별 담당 기능 (표 형태)
+# MoodBook 프로젝트 - 팀원별 담당 기능 (표 형태)
 
 | 이름     | 담당 기능 |
 |----------|-----------|
