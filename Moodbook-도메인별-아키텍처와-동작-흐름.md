@@ -328,12 +328,15 @@ flowchart LR
 
 <br/>
 
-# 💬 Chat 도메인 아키텍처 (WebSocket + STOMP + Redis Pub/Sub + MongoDB)
+# 🏠 BookChat 도메인 아키텍처 (채팅방 / 멤버 관리)
 
-Moodbook의 **Chat 도메인**은 실시간 메시징을 담당합니다.  
-- WebSocket + STOMP 프로토콜을 사용해 양방향 통신을 제공합니다.  
-- **Redis Pub/Sub**으로 멀티 인스턴스 환경에서 브로드캐스트를 보장합니다.  
-- 채팅 메시지는 **MongoDB**에 영구 저장하며, 방/멤버 메타데이터는 RDB에 저장됩니다.  
+Moodbook의 **BookChat 도메인**은  
+- 채팅방 생성/삭제,  
+- 멤버 초대/참여 관리,  
+- 역할(Role) 및 상태(Status) 관리  
+
+를 담당합니다.  
+채팅 메시지는 MongoDB에 저장되지만, **채팅방과 멤버 관계는 RDB**로 관리하여 안정적인 무결성을 보장합니다.  
 
 <br/>
 
@@ -341,89 +344,363 @@ Moodbook의 **Chat 도메인**은 실시간 메시징을 담당합니다.
 
 ```mermaid
 flowchart LR
-  subgraph Client
-    C1[Client A]
-    C2[Client B]
-  end
+  CRC[ChatRoomController] --> CRS[ChatRoomService]
+  CRS --> CRR[(ChatRoomRepository)]
+  CRS --> CMRR[(ChatRoomMemberRepository)]
 
-  C1 -- "WS /ws-chat (STOMP)" --> WSC[WebSocketConfig]
-  C2 -- "WS /ws-chat (STOMP)" --> WSC
-  WSC --> CH[CustomHandshakeHandler]
-  CH --> SP["StompPrincipal(회원 식별)"]
+  CRR --> CRE{Entity: ChatRoom}
+  CMRR --> CME{Entity: ChatRoomMember}
+  CME -. "role/status 관리" .-> ENUMS[(Role/Status Enum)]
 
-  C1 --> CMC[ChatMessageController]
-  C2 --> CMC
-  CMC --> CMS[ChatMessageService]
-
-  %% 캐시 & 배치 플러시
-  CMS --> CMR[(ChatMessageRedisRepository)]
-  CMS --> CC[ChatMessageCache]
-  CC --> CF{ChatFlushManager}
-  CF --> TFS[TimeBasedFlushStrategy]
-  CF --> CFS[CountBasedFlushStrategy]
-
-  %% 영구 저장
-  CMS --> MONGO[(MongoDB: ChatMessageMongoRepository)]
-
-  %% 확장성: Redis 브로드캐스트
-  CMS -- "Publish" --> RPS[(Redis Pub/Sub)]
-  RPS -- "Consume" --> CMS
-
-  %% 룸/멤버는 RDB
-  CMS -. "room/member validate" .-> CRR[(ChatRoomRepository)]
-  CMS -. "join/role" .-> CMRDB[(ChatRoomMemberRepository)]
+  CRC -. "참여 승인/거절/조회" .-> CRS
 ```
 
 <br/>
 
 ## 🛠️ 주요 동작 흐름
 
-1. **연결 & 인증**
-   - 클라이언트가 `/ws-chat` 엔드포인트로 STOMP 연결을 수행합니다.  
-   - `CustomHandshakeHandler`에서 JWT를 통해 사용자를 식별(`StompPrincipal`)합니다.
+1. **채팅방 생성**  
+   - `ChatRoomController` → `ChatRoomService` → `ChatRoomRepository`  
+   - 채팅방 소유자(owner_id)가 지정  
 
-2. **메시지 발행**
-   - 클라이언트가 `/pub/chat.send` 등으로 메시지를 발행 → `ChatMessageController` → `ChatMessageService`
+2. **채팅방 참여 요청**  
+   - `ChatRoomMemberRepository`를 통해 멤버-방 관계를 저장  
+   - 기본 상태(Status)는 `PENDING`  
 
-3. **브로드캐스트**
-   - `ChatMessageService`가 Redis **Pub/Sub**에 메시지를 publish → 모든 인스턴스가 구독 후 동일 메시지 전송(`/sub/chat.{roomId}`)
+3. **승인/거절 처리**  
+   - 방장이 요청을 수락 → 상태를 `APPROVED`로 변경  
+   - 거절 시 `REJECTED` 처리  
 
-4. **저장**
-   - 실시간 처리는 Redis 캐시 경유(옵션), 영구 저장은 **MongoDB**에 batch/async로 기록
-
-5. **구독**
-   - 클라이언트는 `/sub/chat.{roomId}`를 구독하여 실시간 메시지를 수신
+4. **참여자 관리**  
+   - Role(`OWNER`, `MEMBER`)와 Status(`PENDING`, `APPROVED`, `REJECTED`)로 권한 관리  
 
 <br/>
 
 ## 💡 구현 특징
 
-- **STOMP 채널 설계**
-  - Publish: `/pub/chat.send`, `/pub/chat.join`, `/pub/chat.leave`
-  - Subscribe: `/sub/chat.{roomId}`, `/sub/chat.system`
+- **RDB 기반 관리**  
+  - MongoDB는 메시지, RDB는 채팅방/멤버 관리 → 안정적 무결성 보장  
 
-- **확장성**
-  - Redis Pub/Sub으로 멀티 인스턴스 동기화
-  - 메시지 저장을 MongoDB로 분리하여 쓰기 부하 분산
+- **역할/상태 기반 권한 제어**  
+  - Role: `OWNER`, `MEMBER`  
+  - Status: `PENDING`, `APPROVED`, `REJECTED`  
 
-- **신뢰성**
-  - 일시적 트래픽 급증 시 캐시에 적재 후 배치/주기적 flush
-  - 실패 재시도(옵션), dead-letter 채널 구성 가능
+- **알림(Notification)과 연동**  
+  - 참여 신청/거절/승인 시 Notification 도메인에 이벤트 전달  
 
-- **보안**
-  - JWT 인증을 WebSocket 핸드셰이크에 적용
-  - Room/Member 권한 체크(Service 계층)
+- **확장성 고려**  
+  - 향후 모임(Post) 도메인과 연계하여 확장 가능  
+  - 승인 프로세스 → SSE 알림으로 실시간 반영  
 
-- **관측성**
-  - 메시지 처리량/지연 모니터링(Grafana/Prometheus 연동 가정)
+<br/>
 
+# 📦 Batch 도메인 아키텍처 (알라딘 OpenAPI 데이터 수집)
 
+Moodbook의 **Batch 도메인**은  
+- 알라딘 OpenAPI를 주기적으로 호출,  
+- 대량 도서 데이터를 수집/정제 후 DB에 저장  
 
+하는 기능을 담당합니다.  
+Spring Batch의 **Reader → Processor → Writer** 구조를 사용하며, 스케줄러와 결합해 자동화된 배치 파이프라인을 구현합니다.  
 
+<br/>
 
+## 📐 아키텍처 다이어그램
 
+```mermaid
+flowchart LR
+  SCH[BookBatchScheduler] --> JOB[Spring Batch Job]
 
+  subgraph BatchJob
+    RDR[BookApiReader] --> PRC[BookItemProcessor] --> WRT[BookItemWriter]
+  end
 
+  RDR -- "알라딘 OpenAPI 호출" --> ALD[(Aladin API)]
+  PRC -. "정규화/매핑" .-> WRT
+  WRT --> BR[(BookRepository)]
+  WRT --> BCR[(BookCountRepository)]
 
+  SCH -. "cron" .-> JOB
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **스케줄러 실행**  
+   - `BookBatchScheduler`가 cron 표현식에 따라 주기적으로 실행됩니다.  
+
+2. **Reader**  
+   - `BookApiReader`가 알라딘 OpenAPI를 호출  
+   - JSON 응답 데이터를 파싱  
+
+3. **Processor**  
+   - `BookItemProcessor`가 데이터를 정규화 및 DTO 매핑  
+   - 불필요한 필드를 제거하고, DB 스키마에 맞게 변환  
+
+4. **Writer**  
+   - `BookItemWriter`가 변환된 데이터를 **BookRepository**와 **BookCountRepository**에 저장  
+   - 성능을 위해 Bulk Insert 적용  
+
+5. **DB 저장 후**
+   - BookCreatedEvent 발행 → Elasticsearch에 인덱싱  
+
+<br/>
+
+## 💡 구현 특징
+
+- **Spring Batch 구조**  
+  - ItemReader → ItemProcessor → ItemWriter 파이프라인  
+  - 대량 데이터 처리에 최적화  
+
+- **스케줄링 자동화**  
+  - Spring Scheduler + cron으로 매일/매주 자동 실행  
+
+- **성능 최적화**  
+  - Bulk Insert로 대량 데이터 삽입  
+  - 배치 로그 테이블(`BATCH_JOB_EXECUTION`, `BATCH_STEP_EXECUTION`)로 모니터링  
+
+- **확장성**  
+  - 알라딘 API 외 다른 외부 도서 API 연계 가능
+  - Elasticsearch와 연계하여 빠른 검색 인덱싱 지원 
+
+<br/>
+
+# 🔎 Search 도메인 아키텍처 (Elasticsearch + AI 보조 검색)
+
+Moodbook의 **Search 도메인**은 도서에 대한 **고속 Full‑text 검색**과  
+감정/키워드 기반 **AI 보조 검색(LLM)**을 결합하여 정밀한 검색 경험을 제공합니다.  
+- 제목/저자/설명/카테고리의 텍스트 검색은 **Elasticsearch**로 처리  
+- 필터/정렬/페이지네이션은 **QueryDSL + RDB**와 병행  
+- 감정 태그/자연어 질의는 **EmotionAnalyzer(LLM)**로 전처리하여 검색 가이드 또는 부스팅 쿼리에 반영  
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  AISC[AISearchController] --> AISS[AiSearchService]
+  AISS --> QDSL[(QueryDSL / RDB)]
+  AISS --> ES[(Elasticsearch)]
+  subgraph Book.Elasticsearch
+    IDX[(Index/Doc Mapping)]
+  end
+  ES <--> IDX
+  AISS -. "LLM 보조(감정/키워드)" .-> EMJ[EmotionAnalyzer]
+```
+  
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **검색 요청 수신**
+   - `AISearchController`가 사용자의 자연어 질의 및 필터(카테고리, 평점, 기간 등)를 수신
+
+2. **LLM 전처리(옵션)**
+   - `EmotionAnalyzer`가 질의에서 **감정 태그, 동의어, 의도**를 추출  
+   - 추출 결과를 ES 쿼리의 **boosting / must / should** 절에 반영
+
+3. **ES 질의 + RDB 결합**
+   - ES에서 **Full‑text**로 후보군(문서 id, 점수)을 조회  
+   - 필요 시 후보 id를 기준으로 RDB에서 **정확한 필터(가용성, 숨김 여부, 통계)**를 보강(QueryDSL)
+
+4. **결과 정렬/페이지네이션**
+   - ES 스코어 또는 사용자 선호도 기반 가중치로 정렬 후 페이지네이션 응답
+
+<br/>
+
+## 🧱 인덱스 설계(예시)
+
+```json
+{
+  "mappings": {
+    "properties": {
+      "id":          { "type": "keyword" },
+      "isbn13":      { "type": "keyword" },
+      "title":       { "type": "text", "analyzer": "nori" },
+      "author":      { "type": "text", "analyzer": "nori" },
+      "description": { "type": "text", "analyzer": "nori" },
+      "category":    { "type": "keyword" },
+      "reputation":  { "type": "float" },
+      "pub_date":    { "type": "date" },
+      "moods":       { "type": "keyword" }  // 감정 태그
+    }
+  }
+}
+```
+
+> 한국어 검색 품질을 위해 `nori` 분석기 사용. 필요 시 동의어 사전(synonym filter) 추가.
+
+<br/>
+
+## 💡 구현 특징
+
+- **하이브리드 검색 파이프라인**
+  - ES로 신속한 후보군 검색 → RDB로 정확한 필터/집계 보강
+  - QueryDSL DTO Projection으로 최소 데이터만 응답
+
+- **AI 보조 검색**
+  - LLM으로 질의 의도/감정 추출 → ES boosting 쿼리에 반영
+  - 사용자의 감정 기반 추천과 검색 결과를 **일관된 UX**로 통합
+
+- **인덱스 동기화**
+  - 도서 생성/수정 시 `BookCreatedEvent` 등으로 인덱스 최신화
+  - 배치 수집 이후 **Bulk Indexing** 지원
+
+- **성능/품질**
+  - highlight, fuzziness, multi_match, function_score(인기도/조회수 가중치) 활용
+  - 캐시 레이어(선택): 인기 질의, 자동완성 제안어
+
+<br/>
+
+# 📖 RecentBookViews 도메인 아키텍처 (최근 본 책 조회)
+
+Moodbook의 **RecentBookViews 도메인**은  
+- 사용자가 **최근 열람한 도서**를 기록,  
+- 최대 N개(예: 최근 10권)까지 관리,  
+- 사용자 맞춤형 UX를 위한 최근 본 책 리스트 제공  
+
+을 담당합니다.  
+단순히 조회 이력을 남기는 것이 아니라, 회원(Member)과 도서(Book)와의 관계를 추적하여 개인화된 데이터를 제공합니다.  
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  RVC[RecentBookViewsController] --> RVS[RecentBookViewsService]
+  RVS --> RVR[(RecentBookViewsRepository)]
+  RVR --> RVE{Entity: RecentBookView}
+
+  RVS --> MR[(MemberRepository)]
+  RVS --> BR[(BookRepository)]
+
+  RVC -. "DTO 변환" .-> RVS
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **열람 기록 생성**  
+   - 사용자가 도서 상세 페이지 조회 시 → `RecentBookViewsController` 호출  
+   - `RecentBookViewsService`가 `memberId`, `bookId`를 기준으로 `RecentBookViewsRepository`에 저장  
+
+2. **중복 처리**  
+   - 동일한 도서를 다시 조회할 경우 → 기존 기록의 `viewed_at`만 갱신  
+
+3. **최근 기록 조회**  
+   - 특정 사용자의 최근 본 책을 `RecentBookViewsRepository`에서 `viewed_at DESC` 정렬로 조회  
+   - 최대 10개 등 제한 적용  
+
+4. **응답 변환**  
+   - `BookRepository`와 조인하여 책 제목, 저자, 이미지 등을 DTO로 변환 후 응답  
+
+<br/>
+
+## 💡 구현 특징
+
+- **회원 + 도서 기반 관계형 데이터**  
+  - `member_id`, `book_id`, `viewed_at`을 기준으로 관리  
+
+- **중복 방지**  
+  - 같은 도서를 다시 볼 경우 새로운 row를 추가하지 않고 `viewed_at`만 업데이트  
+
+- **페이징/정렬 최적화**  
+  - 최근 본 순서대로 정렬 (`ORDER BY viewed_at DESC`)  
+  - QueryDSL 기반 페이징 가능  
+
+- **개인화 UX 지원**  
+  - 홈 화면/마이페이지에서 최근 본 책 리스트 제공  
+  - 추천 알고리즘과 연계 가능 (최근 본 책 기반 감정 분석)  
+
+<br/>
+
+# 🔖 Bookmark 도메인 아키텍처 (+ RecentBookViews 연계)
+
+Moodbook의 **Bookmark 도메인**은 사용자가 관심있는 도서를 **즐겨찾기(북마크)**로 저장/삭제/조회하는 기능을 제공합니다.  
+또한 **RecentBookViews(최근 본 책)** 도메인과 연계하여, 사용자가 최근 본 책 중에서 바로 북마크를 추가하거나, 북마크한 책을 다시 열람할 때 최근 본 목록을 갱신할 수 있도록 설계합니다.
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  BKC[BookmarkController] --> BKS[BookmarkService]
+  BKS --> BKR[(BookmarkRepository)]
+  BKR --> BKE{Entity: Bookmark}
+
+  BKS --> MR[(MemberRepository)]
+  BKS --> BR[(BookRepository)]
+
+  %% Cross Domain (Recent Views)
+  BKS -- "북마크 후 상세 이동" --> RVS[RecentBookViewsService]
+  RVS --> RVR[(RecentBookViewsRepository)]
+  RVR --> RVE{Entity: RecentBookView}
+
+  %% UI 흐름 예시
+  UI[Client/FE] -- "도서 상세에서 ★ 버튼" --> BKC
+  UI -- "최근 본 책 리스트에서 북마크 추가" --> BKC
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **북마크 추가(Create)**  
+   - 사용자가 도서 상세 화면에서 ★ 버튼 클릭 → `BookmarkController`  
+   - `BookmarkService`가 `memberId + bookId` 중복 여부 확인 후 `BookmarkRepository.save()`  
+   - 성공 시 **선택적으로** `RecentBookViewsService.recordView(memberId, bookId)` 호출하여 최근 본 목록 갱신
+
+2. **북마크 삭제(Delete)**  
+   - `BookmarkService.deleteBy(memberId, bookId)`로 단건 제거 (또는 id 기반)  
+   - 소프트 삭제가 필요할 경우 `deleted_at` 컬럼 확장 고려
+
+3. **나의 북마크 조회(Read)**  
+   - `BookmarkRepository`에서 `memberId` 조건으로 조회  
+   - Book 메타정보(제목/저자/이미지)는 `BookRepository` 조인 또는 DTO Projection으로 구성  
+   - 정렬: 최근 추가 순 또는 `viewed_at`(RecentBookViews) 기반 하이브리드 정렬도 가능
+
+4. **최근 본 책과의 상호작용**  
+   - 최근 본 목록 화면에서 **일괄 북마크 추가** 지원  
+   - 북마크한 책을 다시 열람하면 `RecentBookViews`의 `viewed_at`를 갱신
+
+<br/>
+
+## 🧱 DB/ERD 매핑 (요약)
+
+- **bookmark** 테이블  
+  - 컬럼: `id`, `book_id`, `member_id`, `created_at`, `updated_at`  
+  - 인덱스 권장: `(member_id, book_id)` **Unique** → 중복 북마크 방지  
+  - 외래키: `book(book.id)`, `member(member.id)`
+
+- **recent_book_views** 테이블 *(연계)*  
+  - 컬럼: `id`, `book_id`, `member_id`, `viewed_at`  
+  - 인덱스 권장: `(member_id, viewed_at DESC)` → 사용자별 최근 본 책 빠른 조회  
+  - 중복 정책: `(member_id, book_id)` Unique 후 `viewed_at` **UPDATE**
+
+<br/>
+
+## 💡 구현 특징
+
+- **중복 방지 & 무결성**  
+  - `Bookmark(member_id, book_id)` 유니크 제약으로 이중 저장 방지  
+  - 서비스 레벨에서도 존재 여부 체크
+
+- **성능 최적화**  
+  - 조회 시 DTO Projection으로 필요한 필드만 반환  
+  - 대량 조회 페이지네이션 시 QueryDSL + 커버링 인덱스 활용
+
+- **UX 강화 (Recent 연계)**  
+  - 북마크 추가 후 곧바로 상세 페이지 이동 시 RecentBookViews에 기록  
+  - 최근 본 책 화면에서 북마크 **토글** 가능
+
+- **확장성**  
+  - 폴더/카테고리형 북마크(예: 즐겨찾기 컬렉션)로 확장 가능  
+  - 추천 엔진과 결합해 “내가 북마크한 책과 유사한 도서” 제공
+ 
 
 
