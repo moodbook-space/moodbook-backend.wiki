@@ -13,10 +13,10 @@
 |:------:|:-------------:|:-------------:|
 | 👑 하민성 | [codesche](https://github.com/codesche) | MoodBook 프로젝트를 담당하는 팀장입니다. ☕<br>“버그는 피할 수 없지만, 내가 팀장이라는 사실도 피할 수 없지.” |
 | 🐽 박상화 | [iamsage9346](https://github.com/iamsage9346) | UI를 스포티파이보다 부드럽게 만드는 감성 장인. 🎧<br>“내 코드에 감정을 담았다. 눈물 날걸?” |
-| 🧠 김재혁 | [jaehyeok-code](https://github.com/jaehyeok-code) | 기술 문서 덕후, Git Convention을 사랑하는 백엔드 설계자. 📐<br>“깃은 저에게 맡겨주십시오!” |
-| 🕊 김영민 | [roode1017](https://github.com/roode1017) | 이론과 실전 사이에서 밸런스를 유지하는 자. ⚖️<br>“내 세팅은 단 5분 만에 완료되지.” |
+| 🧠 김재혁 | [jaehyeok-code](https://github.com/jaehyeok-code) | 몰입하는 순간 누구도 건드릴 수 없다. 📐<br>“개발하는 순간이 가장 집중된다!” |
+| 🕊 김영민 | [roode1017](https://github.com/roode1017) | 자기만의 세계관과 방향이 확실한 개발자. ⚖️<br>“어떻게든 완성은 합니다!” |
 | ⚙️ 김동현 | [Kimdonghyeon6306](https://github.com/Kimdonghyeon6306) | IntelliJ Ultimate로 무장한 실험 정신 충만 개발자. 🧪<br>“AI 관련 기술은 저에게 맡겨주십시오!” |
-| 🐸 정호종 | [LteFroggy](https://github.com/LteFroggy) | 디버깅 중 발견한 철학을 공유하는 생각 많은 개발자. 🧘‍♂️<br>“console.log는 나의 무기다.” |
+| 🐸 정호종 | [LteFroggy](https://github.com/LteFroggy) | 디버깅 중 발견한 이슈를 공유하는 생각 많은 개발자. 🧘‍♂️<br>“어~ DB 테이블 새로 만들어서 진행하는 건 어때요?” |
 
 <br/>
 
