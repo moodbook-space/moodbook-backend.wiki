@@ -16,6 +16,10 @@
 
 ## ⛹🏻 주간 스프린트
 
+<details>
+<summary>📝 주간 스프린트</summary>
+<div markdown="1">
+
 - [[🧾 WEEK 1 데일리 스크럼|🧾-WEEK-1-데일리-스크럼]]
 - [[WEEK 1 스프린트 계획|WEEK-1-스프린트-계획]]
 - [프로젝트 진행일지 2025-7-3](https://github.com/moodbook-space/moodbook-backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80-(2025%E2%80%907%E2%80%903))
@@ -27,6 +31,9 @@
 - [프로젝트 진행일지 2025-7-9](https://github.com/moodbook-space/moodbook-backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80-(2025%E2%80%907%E2%80%909))
 - [프로젝트 진행일지 2025-7-10](https://github.com/moodbook-space/moodbook-backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80-(2025%E2%80%907%E2%80%9010))
 - [프로젝트 진행일지 2025-7-11](https://github.com/moodbook-space/moodbook-backend/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A7%84%ED%96%89%EC%9D%BC%EC%A7%80-(2025%E2%80%907%E2%80%9011))
+
+</div>
+</details>
 
 
 ## 📑 주간 회고
