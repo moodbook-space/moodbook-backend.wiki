@@ -9,8 +9,8 @@
 
 ## 👥 MoodBook 팀원 소개
 
-| 이름 | GitHub URL | 소개 메시지 | 역할 |
-|:------:|:-------------:|:-------------:|:-------------:|
+| 이름 | GitHub URL | 역할 |
+|:------:|:-------------:|:-------------:|
 | 하&#x2060;민&#x2060;성&#x2060; | [codesche](https://github.com/codesche) | MoodBook 프로젝트를 담당하는 팀장입니다. ☕<br>“버그는 피할 수 없지만, 내가 팀장이라는 사실도 피할 수 없지.” | 프로젝트 관리 & 도서, 알림 서비스, CI/CD 담당, <br>Spring Batch 활용한 알라딘 OpenAPI 호출
 | 박상화 | [iamsage9346](https://github.com/iamsage9346) | UI를 스포티파이보다 부드럽게 만드는 감성 장인. 🎧<br>“내 코드에 감정을 담았다. 눈물 날걸?” | 감정 기반 추천 도서 서비스, 독서모임 채팅방 서비스, <br>ElasticSearch 활용한 검색 기능 개발
 | 김재혁 | [jaehyeok-code](https://github.com/jaehyeok-code) | 몰입하는 순간 누구도 건드릴 수 없다. 📐<br>“개발하는 순간이 가장 집중된다!” | 독서모임, 독후감 서비스 <br> ElasticSearch 활용한 검색 기능 개발(독서모임, 독후감 검색) 
