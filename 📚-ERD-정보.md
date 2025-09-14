@@ -16,13 +16,13 @@ https://www.erdcloud.com/d/yaPt9pbNcR5wxhGp6
 
 -   **연관 관계**
     -   Review, Bookmark, Recent_Book_Views, Book_Count와 연결
-    -   Post(도서 기반 모임)와 연계
+    -   Post(독서 모임)와 연계
 
 ## Chat_Room
 
 -   **연관 관계**
     -   Chat_Room_Member(다대다)로 Member와 연결
-    -   Post와 연계 (독서 모임 기능)
+    -   Post와 연계(독서 모임 기능)
 
 ## Notification
 
@@ -36,7 +36,7 @@ https://www.erdcloud.com/d/yaPt9pbNcR5wxhGp6
 -   **구조**
     -   Member + Book 조합
 -   **특징**
-    -   최근 본 책 순으로 조회 가능 (viewed_at 기준)
+    -   최근 본 책 순으로 조회 가능(viewed_at 기준)
 
 ## Spring Batch 관련 테이블
 
