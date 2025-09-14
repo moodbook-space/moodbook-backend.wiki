@@ -141,7 +141,7 @@ flowchart LR
 
 # ✍️ Review 도메인 아키텍처
 
-Moodbook의 **Review 도메인**은 사용자가 책에 대해 작성하는 **리뷰(평가, 코멘트)**를 관리합니다.  
+Moodbook의 **Review 도메인**은 사용자가 책에 대해 작성하는 리뷰(평가, 코멘트)를 관리합니다.  
 - 리뷰 CRUD(Create, Read, Update, Delete) 기능 제공  
 - DTO 변환을 통한 Controller ↔ Service 간 데이터 전달  
 - 페이징 및 N+1 문제 방지를 위해 **QueryDSL**과 JPA를 함께 활용  
