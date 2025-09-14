@@ -1,4 +1,4 @@
-> MoodBook 프로젝트를 해결한 문제나, 공부한 내용 등을 정리해서 하나의 완성된 문서로 남기기 위해 💻 개발 블로그 페이지에 따로 정리
+> MoodBook 프로젝트를 해결한 문제나, 공부한 내용 등을 정리해서 하나의 완성된 문서로 남기기 위해 💻 기술 블로그 페이지에 따로 정리
 
 - [알라딘 OpenAPI 테스트](https://chisel-girdle-b92.notion.site/API-229d2cee333480be83c8eeb552ec54e8?pvs=74)
 - [MoodBook 프로젝트 수행일지 (7-7 ~ 7-8)](https://chisel-girdle-b92.notion.site/MoodBook-7-7-7-8-229d2cee33348032b710ee787384df96?pvs=74)
