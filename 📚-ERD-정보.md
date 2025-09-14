@@ -42,3 +42,6 @@ https://www.erdcloud.com/d/yaPt9pbNcR5wxhGp6
 
 -   BATCH_JOB_INSTANCE, BATCH_JOB_EXECUTION 등 기본 스키마
 
+
+
+
