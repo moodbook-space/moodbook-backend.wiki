@@ -18,7 +18,7 @@
 ## 💻 [개발 블로그](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
 
 <details>
-<summary>1주차 Tech Post</summary>
+<summary>Tech Post</summary>
 <div markdown="1">
 
 - [알라딘 OpenAPI 테스트](https://chisel-girdle-b92.notion.site/API-229d2cee333480be83c8eeb552ec54e8?pvs=74)
@@ -27,34 +27,6 @@
 
 </div>
 </details>
-
-<details>
-<summary>2주차 Tech Post</summary>
-<div markdown="1">
-
-- test
-
-</div>
-</details>
-
-<details>
-<summary>3주차 Tech Post</summary>
-<div markdown="1">
-
-- test
-
-</div>
-</details>
-
-<details>
-<summary>4주차 Tech Post</summary>
-<div markdown="1">
-
-- tets
-
-</div>
-</details>
-
 
 
 ## ⛹🏻 주간 스프린트
