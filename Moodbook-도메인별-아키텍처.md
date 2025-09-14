@@ -137,4 +137,150 @@ flowchart LR
   - ElasticSearch 연계로 도서 검색 성능 강화  
   - 이벤트 기반 구조로 비동기 처리 가능  
 
+<br/>
+
+# ✍️ Review 도메인 아키텍처
+
+Moodbook의 **Review 도메인**은 사용자가 책에 대해 작성하는 **리뷰(평가, 코멘트)**를 관리합니다.  
+- 리뷰 CRUD(Create, Read, Update, Delete) 기능 제공  
+- DTO 변환을 통한 Controller ↔ Service 간 데이터 전달  
+- 페이징 및 N+1 문제 방지를 위해 **QueryDSL**과 JPA를 함께 활용  
+- 단위 테스트(JUnit5 + Mockito)를 통해 비즈니스 로직을 검증  
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  RC[ReviewController] --> RS[ReviewService]
+  RS --> RR[(ReviewRepository)]
+  RR --> RE{Entity: Review}
+  RS --> MR[(MemberRepository)]
+  RS --> BR[(BookRepository)]
+
+  RC -. "DTO <-> Entity 변환" .-> RS
+  RS -. "페이징(QueryDSL / Pageable)" .-> RR
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **리뷰 작성(Create)**  
+   - 사용자가 리뷰 등록 요청 → `ReviewController` → `ReviewService`  
+   - 해당 도서와 회원 유효성 검증 후 `ReviewRepository`에 저장  
+
+2. **리뷰 조회(Read)**  
+   - 특정 도서 또는 회원 기준으로 `ReviewRepository` 조회  
+   - QueryDSL 기반 페이징 처리 적용  
+   - DTO로 변환 후 Controller 응답  
+
+3. **리뷰 수정(Update)**  
+   - 작성자 일치 여부 검증  
+   - 내용 수정 후 저장  
+
+4. **리뷰 삭제(Delete)**  
+   - 작성자 일치 여부 검증  
+   - `ReviewRepository.delete()` 호출 
+
+<br/>
+
+## 💡 구현 특징
+
+- **DTO 중심 설계**  
+  - Controller ↔ Service 간 DTO 사용  
+  - Entity는 DB 매핑에 집중   
+
+- **예외 처리**  
+  - 작성자가 아닌 경우 수정/삭제 요청 시 예외 발생  
+  - GlobalExceptionHandler와 연동  
+
+- **테스트 코드**  
+  - JUnit5 + Mockito로 Service 계층 단위 테스트  
+  - H2 DB 기반 Repository 통합 테스트  
+
+<br/>
+
+# 🔔 Notification 도메인 아키텍처
+
+Moodbook에서 알림(Notification) 도메인은 **채팅방 참여 요청 및 처리 이벤트**를 사용자에게 실시간으로 전달하는 역할을 담당합니다.  
+SSE(Server-Sent Events)를 활용하여 클라이언트는 알림을 구독하고, 서버는 이벤트 발생 시 즉시 브로드캐스트합니다.  
+
+## 📌 알림 종류
+- ✅ 채팅방 가입 신청
+- ❌ 채팅방 가입 거절
+- 🎉 채팅방 가입 승인
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  subgraph Client
+    U[User] -- "GET /sse/subscribe" --> NC[NotificationController]
+  end
+
+  NC --> NS[NotificationService]
+  NS --> NR[(NotificationRepository)]
+  NR --> NE{Entity: Notification}
+
+  NS --> ER[(EmitterRepository)]
+  ER -- "active SSE streams" --> U
+
+  %% 이벤트 트리거
+  CRS[ChatRoomService] -- "채팅방 가입 신청" --> NS
+  CRS -- "채팅방 가입 거절" --> NS
+  CRS -- "채팅방 가입 승인" --> NS
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. 사용자가 **채팅방 가입 신청/거절/승인 이벤트**를 발생시킵니다.  
+   → 이벤트는 `ChatRoomService`에서 트리거됩니다.  
+
+2. `NotificationService`는 이벤트를 받아 `NotificationRepository`에 저장합니다.  
+   → Entity: `Notification`  
+
+3. 동시에 `EmitterRepository`를 통해 SSE 구독자에게 알림을 실시간 전달합니다.  
+
+4. 클라이언트(`User`)는 `/sse/subscribe` API를 통해 알림을 스트리밍으로 수신합니다.  
+
+<br/>
+
+## 💡 구현 특징
+
+- **SSE(Server-Sent Events)**  
+  - 실시간 알림을 위한 스트리밍 방식 채택  
+  - 자동 재연결 및 타임아웃 처리  
+
+- **알림 타입 관리**  
+  - `JOIN_REQUEST` (채팅방 가입 신청)  
+  - `JOIN_REJECT` (채팅방 가입 거절)  
+  - `JOIN_APPROVE` (채팅방 가입 승인)  
+
+- **확장성 고려**  
+  - 추후 댓글/좋아요 이벤트와 통합 가능  
+  - Redis Pub/Sub 연계 시 다중 서버 환경에서도 확장 가능  
+
+<br/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
