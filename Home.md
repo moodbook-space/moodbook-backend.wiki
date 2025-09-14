@@ -35,7 +35,7 @@
 ## 🗂 더 알아보고 싶은 내용이 있다면?
 - 협업 방식을 알고 싶다. 👉 [협업 가이드 바로가기](https://github.com/codesche)
 - 도메인별 API 상세정보가 궁금하다. 👉 [Moodbook API 문서 바로가기](https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c)
-- 사용한 기술 스택이 궁금하다. 👉 [기술 스택 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/%F0%9F%94%A8-%EA%B0%9C%EB%B0%9C-%ED%99%98%EA%B2%BD-%EA%B5%AC%EC%84%B1-&-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- 사용한 기술 스택이 궁금하다. 👉 [기술 스택 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 - 프로젝트 관련 시연 영상이 궁금하다. 👉 [시연 영상 바로 가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/DungeonTalk-%EA%B8%B0%EC%88%A0-%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4)
 - 주요 기능 개발 과정이 궁금하다. 👉 [기술 상세 정보 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/DungeonTalk-%EA%B8%B0%EC%88%A0-%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4)
 - CI/CD 구성 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/Dungeontalk-CI%E2%80%90CD-%EA%B5%AC%EC%84%B1)
