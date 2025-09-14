@@ -268,11 +268,154 @@ flowchart LR
 
 <br/>
 
+# 😊 Emotion 도메인 아키텍처
 
+Moodbook의 **Emotion 도메인**은 사용자가 입력한 감정 데이터를 기반으로  
+- 감정 분석,  
+- 감정 점수 저장,  
+- 감정 기반 도서 추천  
 
+을 담당합니다.  
+OpenAI API(LLM)와 내부 분석기를 연동하여 감정을 분류하고, 해당 감정 태그에 맞는 도서를 추천합니다.  
 
+<br/>
 
+## 📐 아키텍처 다이어그램
 
+```mermaid
+flowchart LR
+  EC[EmotionController] --> ES[EmotionService]
+  ES --> ER[(BookEmotionScoreRepository)]
+  ER --> EE{Entity: BookEmotionScore}
+
+  ES --> EA[EmotionAnalyzer]
+  EA -. "LLM / 규칙 기반 분석" .-> ES
+  ES -. "감정 필터링" .-> BR[(BookRepository)]
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. 사용자가 감정 태그를 입력하거나 텍스트를 제공  
+   - `EmotionController` → `EmotionService`  
+
+2. `EmotionAnalyzer`가 LLM(OpenAI) 또는 규칙 기반 분석을 수행  
+   - 감정을 분류하여 `BookEmotionScore`에 저장  
+
+3. `BookRepository`와 연계하여  
+   - 해당 감정 태그와 매칭되는 도서 목록을 추천  
+
+<br/>
+
+## 💡 구현 특징
+
+- **LLM(OpenAI) 연계**  
+  - 사용자 입력 텍스트를 ChatGPT API로 분석  
+  - 감정 키워드를 추출 후 추천 로직에 반영  
+
+- **감정 점수 관리**  
+  - BookEmotionScore 테이블에 감정 점수를 저장  
+  - 특정 도서와 감정의 연관성을 추적  
+
+- **추천 알고리즘**  
+  - 감정 태그 기반 필터링  
+  - QueryDSL과 결합해 페이징 + 조건 검색 지원  
+
+- **확장성 고려**  
+  - 감정 분석기를 모듈화하여 LLM 교체/추가 가능  
+  - Elasticsearch와 연계 시 감정 기반 벡터 검색 확장 가능  
+
+<br/>
+
+# 💬 Chat 도메인 아키텍처 (WebSocket + STOMP + Redis Pub/Sub + MongoDB)
+
+Moodbook의 **Chat 도메인**은 실시간 메시징을 담당합니다.  
+- WebSocket + STOMP 프로토콜을 사용해 양방향 통신을 제공합니다.  
+- **Redis Pub/Sub**으로 멀티 인스턴스 환경에서 브로드캐스트를 보장합니다.  
+- 채팅 메시지는 **MongoDB**에 영구 저장하며, 방/멤버 메타데이터는 RDB에 저장됩니다.  
+
+<br/>
+
+## 📐 아키텍처 다이어그램
+
+```mermaid
+flowchart LR
+  subgraph Client
+    C1[Client A]
+    C2[Client B]
+  end
+
+  C1 -- "WS /ws-chat (STOMP)" --> WSC[WebSocketConfig]
+  C2 -- "WS /ws-chat (STOMP)" --> WSC
+  WSC --> CH[CustomHandshakeHandler]
+  CH --> SP["StompPrincipal(회원 식별)"]
+
+  C1 --> CMC[ChatMessageController]
+  C2 --> CMC
+  CMC --> CMS[ChatMessageService]
+
+  %% 캐시 & 배치 플러시
+  CMS --> CMR[(ChatMessageRedisRepository)]
+  CMS --> CC[ChatMessageCache]
+  CC --> CF{ChatFlushManager}
+  CF --> TFS[TimeBasedFlushStrategy]
+  CF --> CFS[CountBasedFlushStrategy]
+
+  %% 영구 저장
+  CMS --> MONGO[(MongoDB: ChatMessageMongoRepository)]
+
+  %% 확장성: Redis 브로드캐스트
+  CMS -- "Publish" --> RPS[(Redis Pub/Sub)]
+  RPS -- "Consume" --> CMS
+
+  %% 룸/멤버는 RDB
+  CMS -. "room/member validate" .-> CRR[(ChatRoomRepository)]
+  CMS -. "join/role" .-> CMRDB[(ChatRoomMemberRepository)]
+```
+
+<br/>
+
+## 🛠️ 주요 동작 흐름
+
+1. **연결 & 인증**
+   - 클라이언트가 `/ws-chat` 엔드포인트로 STOMP 연결을 수행합니다.  
+   - `CustomHandshakeHandler`에서 JWT를 통해 사용자를 식별(`StompPrincipal`)합니다.
+
+2. **메시지 발행**
+   - 클라이언트가 `/pub/chat.send` 등으로 메시지를 발행 → `ChatMessageController` → `ChatMessageService`
+
+3. **브로드캐스트**
+   - `ChatMessageService`가 Redis **Pub/Sub**에 메시지를 publish → 모든 인스턴스가 구독 후 동일 메시지 전송(`/sub/chat.{roomId}`)
+
+4. **저장**
+   - 실시간 처리는 Redis 캐시 경유(옵션), 영구 저장은 **MongoDB**에 batch/async로 기록
+
+5. **구독**
+   - 클라이언트는 `/sub/chat.{roomId}`를 구독하여 실시간 메시지를 수신
+
+<br/>
+
+## 💡 구현 특징
+
+- **STOMP 채널 설계**
+  - Publish: `/pub/chat.send`, `/pub/chat.join`, `/pub/chat.leave`
+  - Subscribe: `/sub/chat.{roomId}`, `/sub/chat.system`
+
+- **확장성**
+  - Redis Pub/Sub으로 멀티 인스턴스 동기화
+  - 메시지 저장을 MongoDB로 분리하여 쓰기 부하 분산
+
+- **신뢰성**
+  - 일시적 트래픽 급증 시 캐시에 적재 후 배치/주기적 flush
+  - 실패 재시도(옵션), dead-letter 채널 구성 가능
+
+- **보안**
+  - JWT 인증을 WebSocket 핸드셰이크에 적용
+  - Room/Member 권한 체크(Service 계층)
+
+- **관측성**
+  - 메시지 처리량/지연 모니터링(Grafana/Prometheus 연동 가정)
 
 
 
