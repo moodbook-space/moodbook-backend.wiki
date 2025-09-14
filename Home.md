@@ -9,14 +9,14 @@
 
 ## 👥 MoodBook 팀원 소개
 
-| 이름 | GitHub URL | 소개 메시지 | 역할 |
-|:------:|:-------------:|:-------------:|:-------------:|
-| 하&#x2060;민&#x2060;성&#x2060; | [codesche](https://github.com/codesche) | MoodBook 프로젝트를 담당하는 팀장입니다. ☕<br>“버그는 피할 수 없지만, 내가 팀장이라는 사실도 피할 수 없지.” | 프로젝트 관리 & 도서, 알림 서비스, CI/CD 담당, <br>Spring Batch 활용한 알라딘 OpenAPI 호출
-| 박상화 | [iamsage9346](https://github.com/iamsage9346) | UI를 스포티파이보다 부드럽게 만드는 감성 장인. 🎧<br>“내 코드에 감정을 담았다. 눈물 날걸?” | 감정 기반 추천 도서 서비스, 독서모임 채팅방 서비스, <br>ElasticSearch 활용한 검색 기능 개발
-| 김재혁 | [jaehyeok-code](https://github.com/jaehyeok-code) | 몰입하는 순간 누구도 건드릴 수 없다. 📐<br>“개발하는 순간이 가장 집중된다!” | 독서모임, 독후감 서비스 <br> ElasticSearch 활용한 검색 기능 개발(독서모임, 독후감 검색) 
-| 김영민 | [roode1017](https://github.com/roode1017) | 자기만의 세계관과 방향이 확실한 개발자. ⚖️<br>“어떻게든 완성은 합니다!” | 와이어프레임 제작, 관리자 페이지, ChatGPT 활용한 AI 검색
-| 김동현 | [Kimdonghyeon6306](https://github.com/Kimdonghyeon6306) | IntelliJ Ultimate로 무장한 실험 정신 충만 개발자. 🧪<br>“AI 관련 기술은 저에게 맡겨주십시오!” | 일반 로그인/소셜 로그인, 회원가입, 이메일 인증
-| 정호종 | [LteFroggy](https://github.com/LteFroggy) | 디버깅 중 발견한 이슈를 공유하는 생각 많은 개발자. 🧘‍♂️<br>“어~ DB 테이블 새로 만들어서 진행하는 건 어때요?” |와이어프레임 제작, 마이페이지, 북마크
+| 이름 | GitHub URL | 역할 |
+|:------:|:-------------:|:-------------:|
+| 하&#x2060;민&#x2060;성&#x2060; | [codesche](https://github.com/codesche) | MoodBook 프로젝트를 담당하는 팀장입니다.| 프로젝트 관리 & 도서, 알림 서비스, CI/CD 담당, <br>Spring Batch 활용한 알라딘 OpenAPI 호출
+| 박상화 | [iamsage9346](https://github.com/iamsage9346) | 감정 기반 추천 도서 서비스, 독서모임 채팅방 서비스, <br>ElasticSearch 활용한 검색 기능 개발
+| 김재혁 | [jaehyeok-code](https://github.com/jaehyeok-code) |  독서모임, 독후감 서비스 <br> ElasticSearch 활용한 검색 기능 개발(독서모임, 독후감 검색) 
+| 김영민 | [roode1017](https://github.com/roode1017) |  와이어프레임 제작, 관리자 페이지, ChatGPT 활용한 AI 검색
+| 김동현 | [Kimdonghyeon6306](https://github.com/Kimdonghyeon6306) |  일반 로그인/소셜 로그인, 회원가입, 이메일 인증
+| 정호종 | [LteFroggy](https://github.com/LteFroggy) | 와이어프레임 제작, 마이페이지, 북마크
 
 <br/>
 
