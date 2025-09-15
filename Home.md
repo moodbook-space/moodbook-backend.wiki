@@ -39,7 +39,7 @@
 - 사용한 기술 스택이 궁금하다. 👉 [기술 스택 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 - 프로젝트 관련 시연 영상이 궁금하다. 👉 [시연 영상 바로 가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/DungeonTalk-%EA%B8%B0%EC%88%A0-%EC%83%81%EC%84%B8-%EC%A0%95%EB%B3%B4)
 - Moodbook의 핵심 기술이 궁금하다. 👉 [핵심 기술 정보 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook%EC%9D%98-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0)
-- CI/CD 구성 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/Dungeontalk-CI%E2%80%90CD-%EA%B5%AC%EC%84%B1)
+- CI/CD 구성 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%8F%97%EF%B8%8F--Moodbook-CI%E2%80%90CD)
 - ERD와 DB 정보에 대해 궁금하다. 👉 [ERD 정보 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/%F0%9F%93%9A-ERD-%EC%A0%95%EB%B3%B4)
 - 트러블 슈팅에 대한 내용이 궁금하다. 👉 [트러블 슈팅 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%E2%9D%8C-MoodBook-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85-%EC%B2%98%EB%A6%AC)
 
