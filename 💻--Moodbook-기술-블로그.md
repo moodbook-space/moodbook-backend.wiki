@@ -12,7 +12,7 @@ Moodbook은 여러 차례의 트러블슈팅 과정을 통해 실시간성, 확�
 |**🧪 Jenkins 테스트**|https://chisel-girdle-b92.notion.site/Jenkins-236d2cee333480a090b3eea87a6a8c7d|
 |**🧪 SSE 테스트 (알림)**|https://chisel-girdle-b92.notion.site/SSE-238d2cee3334802ca4bded384caeb49d|
 |**🛤️ 개발 절차**|https://chisel-girdle-b92.notion.site/22bd2cee333480ddbddcfab2c3de4ada|
-|**🪜 프로젝트 초기 단계 기능 구상**|https://chisel-girdle-b92.notion.site/228d2cee33348021b9b1f6bc87f17385|
+|**🪜 기능 구상**|https://chisel-girdle-b92.notion.site/228d2cee33348021b9b1f6bc87f17385|
 |**⛅️ AWS에서 ELK + Grafana + Prometheus 배포**|https://codesche.oopy.io/238de3f7-e3a8-803c-b23a-fdefe1262771|
 |**📃 API 명세서**|https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c|
 |**⛅️ EC2 환경에서 Jenkins CI/CD 구축**|https://codesche.oopy.io/261de3f7-e3a8-80fe-b719-dc2ba5474c9b|
