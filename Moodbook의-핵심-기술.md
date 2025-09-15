@@ -214,6 +214,9 @@ EC2 구축 환경을 고려했을 때 Spring Boot EC2와 ELK EC2가 서로 다�
 
 ## 회고
 
+Moodbook 프로젝트를 통해 OpenAPI 데이터 처리, 실시간 알림, CI/CD 및 모니터링 구축 등 실제 서비스 운영 환경에 가까운 다양한 기술을 경험할 수 있었지만<br> 실제 대규모 트래픽에서의 Soak Test(장기적인 부하 테스트) 및 Chaos Engineering을 통한 장애 대응 검증을 진행하지 못한 게 아쉬움으로 남음
+
+
 ### 좋은 점
 1. QueryDSL + Fetch Join으로 N+1 문제 해결  
 2. Spring Batch로 알라딘 OpenAPI 대용량 데이터 안정적 수집  
