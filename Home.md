@@ -44,4 +44,4 @@
 - ERD와 DB 정보에 대해 궁금하다. 👉 [ERD 정보 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/%F0%9F%93%9A-ERD-%EC%A0%95%EB%B3%B4)
 - 트러블 슈팅에 대한 내용이 궁금하다. 👉 [트러블 슈팅 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%E2%9D%8C-MoodBook-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85-%EC%B2%98%EB%A6%AC)
 
-기타 다른 내용들은 [📝 팀 위키](https://github.com/DoDreamTeam/Backend/wiki) 에서 확인할 수 있습니다.
+기타 다른 내용들은 [📝 팀 위키](https://github.com/moodbook-space/moodbook-backend/wiki) 에서 확인할 수 있습니다.
