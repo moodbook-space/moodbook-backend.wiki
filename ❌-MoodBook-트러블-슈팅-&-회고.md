@@ -1,6 +1,59 @@
 
 # 트러블슈팅 / 회고 정리
 
+## Swagger 문제 해결
+
+- Spring Boot 3.5.x 버전에서 Swagger 웹 사이트 접속 제대로 안 되는 이슈 발생
+- Swagger 버전 2.7.0 버전으로 변경 후 이슈 해결
+
+```java
+package org.com.moodbook.common.config;
+
+import io.swagger.v3.oas.models.Components;
+import io.swagger.v3.oas.models.OpenAPI;
+import io.swagger.v3.oas.models.info.Info;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+@Configuration
+public class SwaggerConfig {
+
+    @Bean
+    public OpenAPI openAPI() {
+         Info info = new Info()
+            .title("감정 기반 독서 플랫폼")
+            .version("v0.0.1")
+            .description("MoodBook API Document: MoodBook의 API 명세서");
+
+        return new OpenAPI()
+            .components(new Components())
+            .info(info);
+    }
+
+}
+```
+
+<img width="1000" height="112" alt="image" src="https://github.com/user-attachments/assets/4bf8528e-9d59-4e33-82d8-33ea0bdf99ca" />
+
+```java
+/** Recommendation (기준: 알라딘 평점순 - 높은 순으로) **/
+    @GetMapping(value = "/recommendations/star")
+    @Operation(summary = "알라딘 평점순 - 높은 순으로",
+        description = "알라딘에서 추출한 데이터를 가지고 평점 기준으로 반환")
+    @ApiResponses({
+        @ApiResponse(responseCode = "200", description = "도서 리스트 반환 성공"),
+        @ApiResponse(responseCode = "500", description = "도서 리스트 반환 오류")
+    })
+    public ResponseEntity<Page<BookResponse>> getRecommendedBooks(
+        @PageableDefault(size = 10, page = 0)
+        Pageable pageable) {
+        Page<BookResponse> recommendedBooks = bookService.getRecommendedBooks(pageable);
+        return ResponseEntity.status(HttpStatus.OK).body(recommendedBooks);
+    }
+```
+
+<br/>
+
 ## Frontend CI/CD 배포 과정에서의 이슈
 
 <img width="623" height="323" alt="image" src="https://github.com/user-attachments/assets/b49511e6-02df-4099-afa1-f3c4252c4008" />
