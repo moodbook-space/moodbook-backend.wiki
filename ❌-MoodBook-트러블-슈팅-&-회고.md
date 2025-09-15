@@ -158,4 +158,21 @@ public class SwaggerConfig {
 - 관리자 페이지의 이미지가 제대로 렌더링 되지 않는 문제가 발생
 - 도메인 주소/admin 의 경로로 받는데 nginx 쪽에 /admin 을 처리해주는 정보가 없었음<br>(추가적으로 백엔드 쪽 이미지 경로도 프론트와 연동될 수 있도록 수정)
 
+<br/>
+
+## 회고
+
+### 좋은 점
+
+1. Github Webhook과 Jenkins를 활용하여 배포 자동화 구축
+2. AWS EC2 를 활용하여 Application-server, Jenkins, ELK + Grafana + Prometheus 구축
+3. 컨벤션 규칙 및 그라운드 룰을 정하여 프로젝트 진행 방향 설정
+
+<br/>
+
+### 아쉬운 점
+
+1. SSE를 활용하여 실시간 알림 기능을 백엔드 쪽은 구현했으나 프론트 쪽과 연동하여 구현하지 못함
+2. ElasticSearch를 좀 더 다양하게 활용하지 못함
+3. 일부 기능에 한하여 프론트를 제대로 연동하지 못한 부분에 대한 아쉬움
 
