@@ -1,6 +1,94 @@
 
 # 트러블슈팅 / 회고 정리
 
+## Spring Boot Log 수집 안 되는 이슈 1
+
+- SpringBoot EC2와 ELK EC2가 다른 환경에 있으므로 Filebeat 를 설치하여 app/log 파일을<br> Logstash가 SpringBoot EC2로 전송하도록 설정
+- 참고링크: https://codesche.oopy.io/238de3f7-e3a8-803c-b23a-fdefe1262771#238de3f7-e3a8-8039-8461-c5cc87241b8c
+
+```
+[백엔드 EC2]                  [ELK EC2]
+app.log → Filebeat → → → Logstash → Elasticsearch → Kibana
+```
+
+<img width="732" height="199" alt="image" src="https://github.com/user-attachments/assets/152604c7-87ac-48af-906d-68496e24943e" />
+
+<br/>
+
+### GPG키 및 Elastic 저장소 추가
+
+```shell
+curl -fsSL https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo gpg --dearmor -o /usr/share/keyrings/elastic-keyring.gpg
+
+echo "deb [signed-by=/usr/share/keyrings/elastic-keyring.gpg] https://artifacts.elastic.co/packages/8.x/apt stable main" | sudo tee /etc/apt/sources.list.d/elastic-8.x.list
+```
+
+<br/>
+
+### 패키지 업데이트
+
+```shell
+sudo apt update
+sudo apt install filebeat -y
+```
+
+<br/>
+
+### filebeat.yml 설정 수정
+
+```shell
+sudo vi /etc/filebeat/filebeat.yml
+
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /home/ubuntu/moodbook-backend/logs/app.log  # 📌 로그 경로 수정 (절대 경로로)
+
+output.logstash:
+  hosts: ["ELK EC2 IP:5044"]  # 📌 Logstash EC2의 Public IP
+
+# optional: 로그 수집 시작 위치 (처음부터)
+filebeat.registry.flush: 1m
+```
+
+<br/>
+
+### FileBeat 테스트 실행
+- 단 logstash가 ELK EC2에서 컨테이너로 실행 중인 상태여야 한다.
+- 성공 시: logstash: xx.xx.xx.xx:5044 ... OK
+
+```shell
+sudo filebeat test output
+
+logstash: xx.xx.xx.xx:5044...
+  connection...
+  OK
+```
+
+<br/>
+
+### Filebeat 서비스 시작 및 자동 시작 등록
+
+```shell
+sudo systemctl enable filebeat
+sudo systemctl start filebeat
+```
+
+<img width="726" height="147" alt="image" src="https://github.com/user-attachments/assets/f73a6432-a844-483b-b0fa-754c4d1de2c1" />
+
+<br/>
+<br/>
+
+## Spring Boot Log 수집 안 되는 이슈 2
+
+<img width="1034" height="361" alt="image" src="https://github.com/user-attachments/assets/8404c338-163d-47a0-8f7a-ba2e53238df6" />
+
+- Spring Boot Log가 제대로 수집이 안 되는 이슈가 발생
+- 배포된 운영 환경과 로컬 환경의 구성 차이가 있었고 Dockerfile, logback-spring.xml<br>docker-compose.yml, ELK 서버 쪽 docker-compose.monitroing.yml 의 logstash volume 경로를 백엔드 로그 경로와 맞게 수정해야 함
+
+<br/>
+
 ## Swagger 문제 해결
 
 - Spring Boot 3.5.x 버전에서 Swagger 웹 사이트 접속 제대로 안 되는 이슈 발생
@@ -70,12 +158,4 @@ public class SwaggerConfig {
 - 관리자 페이지의 이미지가 제대로 렌더링 되지 않는 문제가 발생
 - 도메인 주소/admin 의 경로로 받는데 nginx 쪽에 /admin 을 처리해주는 정보가 없었음<br>(추가적으로 백엔드 쪽 이미지 경로도 프론트와 연동될 수 있도록 수정)
 
-<br/>
-
-## Spring Boot Log 수집 안 되는 이슈
-
-<img width="1034" height="361" alt="image" src="https://github.com/user-attachments/assets/8404c338-163d-47a0-8f7a-ba2e53238df6" />
-
-- Spring Boot Log가 제대로 수집이 안 되는 이슈가 발생
-- 배포된 운영 환경과 로컬 환경의 구성 차이가 있었고 Dockerfile, logback-spring.xml<br>docker-compose.yml, ELK 서버 쪽 docker-compose.monitroing.yml 의 logstash volume 경로를 백엔드 로그 경로와 맞게 수정해야 함
 
