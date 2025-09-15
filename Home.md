@@ -53,7 +53,7 @@
 - 주요 기능이 궁금하다. 👉 [DoDream 사용 설명서 바로가기](https://github.com/DoDreamTeam/Backend/wiki/%EC%82%AC%EC%9A%A9-%EC%84%A4%EB%AA%85%EC%84%9C)
 - 주요 기능과 관련된 코드가 궁금하다. 👉 [기술 상세 정보 바로가기](https://github.com/DoDreamTeam/Backend/wiki/DoDream-%EA%B8%B0%EC%88%A0-%EB%AA%85%EC%84%B8%EC%84%9C)
 - 핵심 기술과 기술적 시도에 대한 내용이 궁금하다. 👉 [핵심 기술 + 기술적 시도 바로가기](https://github.com/DoDreamTeam/Backend/wiki/%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0-&-%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%8B%9C%EB%8F%84)
-- CI/CD 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/DoDreamTeam/Backend/wiki/Docker%EC%99%80-Github-Action%EC%9D%84-%ED%99%9C%EC%9A%A9%ED%95%9C-CI-CD-%EA%B5%AC%EC%84%B1)
+- CI/CD 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%8F%97%EF%B8%8F--Moodbook-CI%E2%80%90CD)
 - 트러블 슈팅에 대한 내용이 궁금하다. 👉 [트러블 슈팅 바로가기](https://github.com/DoDreamTeam/Backend/wiki/DoDream-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85)
 - 프로젝트를 하면서 경험한 내용이 궁금하다. 👉 [기술 블로그 바로가기](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
 - 프로젝트에 대한 회고록이 궁금하다. 👉 [DoDream 프로젝트 회고록 바로가기](https://github.com/DoDreamTeam/Backend/wiki/DoDream-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%ED%9A%8C%EA%B3%A0%EB%A1%9D)
