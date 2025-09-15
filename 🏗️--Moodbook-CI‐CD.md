@@ -71,5 +71,11 @@
 
 ## 🔹 프론트엔드 배포
 
+<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/b78b4df4-dd01-4300-af2f-0d3cef4fc87e" />
+
+<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/a8de46ff-61a8-4e80-a7a8-53690e087db4" />
+
+
 - React 애플리케이션을 빌드 후 → **Nginx 정적 디렉터리**에 반영
+- HTTPS 인증 작업 진행
 - GitHub Actions 또는 Jenkins 파이프라인에서 자동화 가능
