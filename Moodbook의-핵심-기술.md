@@ -1,6 +1,4 @@
-# Moodbook의 핵심 기술
-
-# 📚 Moodbook 프로젝트 기술 정리
+<br/>
 
 ## Spring Batch 활용한 알라딘 OpenAPI 데이터 처리
 
