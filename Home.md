@@ -34,7 +34,8 @@
 
 ## 🗂 더 알아보고 싶은 내용이 있다면?
 - moodbook backend 리포지토리. 👉 [moodbook 리포지토리 바로가기](https://github.com/moodbook-space/moodbook-backend)
-- 협업 방식을 알고 싶다. 👉 [협업 가이드 바로가기](https://github.com/codesche)
+- 협업 방식을 알고 싶다. 👉 [협업 가이드 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%93%9C-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C)
+- Moodbook의 Github Project. 👉 [Github Project 바로가기](https://github.com/orgs/moodbook-space/projects/6)
 - 도메인별 API 상세정보가 궁금하다. 👉 [Moodbook API 문서 바로가기](https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c)
 - 도메인별 아키텍처와 동작 흐름이 궁금하다. 👉[도메인별 아키텍처 & 동작 흐름 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook-%EB%8F%84%EB%A9%94%EC%9D%B8%EB%B3%84-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80-%EB%8F%99%EC%9E%91-%ED%9D%90%EB%A6%84)
 - 사용한 기술 스택이 궁금하다. 👉 [기술 스택 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
