@@ -1,4 +1,3 @@
-<br/>
 
 ## Spring Batch 활용한 알라딘 OpenAPI 데이터 처리
 
