@@ -1,4 +1,6 @@
-> MoodBook 프로젝트를 해결한 문제나, 공부한 내용 등을 정리해서 하나의 완성된 문서로 남기기 위해 💻 기술 블로그 페이지에 따로 정리
+Moodbook은 여러 차례의 트러블슈팅 과정을 통해 실시간성, 확장성, 안정성을 동시에 확보하는 아키텍처로 발전해왔습니다.
+<br>이번 글에서는 프로젝트 여정을 돌아보며, 주요 이슈와 해결 과정을 주제별 표 형태로 정리했습니다.
+각 이슈의 자세한 내용은 GitHub Wiki 문서를 참고하세요.
 
 - [알라딘 OpenAPI 테스트](https://chisel-girdle-b92.notion.site/API-229d2cee333480be83c8eeb552ec54e8?pvs=74)
 - [MoodBook 프로젝트 수행일지 (7-7 ~ 7-8)](https://chisel-girdle-b92.notion.site/MoodBook-7-7-7-8-229d2cee33348032b710ee787384df96?pvs=74)
