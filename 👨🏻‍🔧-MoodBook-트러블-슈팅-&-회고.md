@@ -165,8 +165,11 @@ public class SwaggerConfig {
 ### 좋은 점
 
 1. Github Webhook과 Jenkins를 활용하여 배포 자동화 구축
-2. AWS EC2 를 활용하여 Application-server, Jenkins, ELK + Grafana + Prometheus 구축
-3. 컨벤션 규칙 및 그라운드 룰을 정하여 프로젝트 진행 방향 설정
+2. Git과 코딩 컨벤션 규칙 및 그라운드 룰을 정하여 프로젝트 초기 단계의 진행 방향을 확실하게 설정
+3. QueryDSL + fetch Join을 통해 JPA의 N+1 문제를 해결하여 API 응답 속도 개선
+4. Spring Batch의 Chunk-Oriented Processing을 적용하여 대용량 데이터 처리에 최적화된  알라딘 OpenAPI 데이터를 수집 및 배치 단위 분할 처리
+5. Jenkins, Github Actions, Nginx, Docker를 활용하여 CI/CD 파이프라인을 구축함과 동시에<br> ELK와 Grafana, Prometheus 를 활용하여 장애 발생 대비 위한 모니터링 시스템 구축
+
 
 <br/>
 
