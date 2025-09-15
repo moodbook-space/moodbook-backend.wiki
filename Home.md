@@ -38,6 +38,7 @@
 - 도메인별 아키텍처와 동작 흐름이 궁금하다. 👉[도메인별 아키텍처 & 동작 흐름 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook-%EB%8F%84%EB%A9%94%EC%9D%B8%EB%B3%84-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80-%EB%8F%99%EC%9E%91-%ED%9D%90%EB%A6%84)
 - 사용한 기술 스택이 궁금하다. 👉 [기술 스택 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D-%EB%B0%8F-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
 - 프로젝트 관련 시연 영상이 궁금하다. 👉 [시연 영상 바로 가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook-%EC%8B%9C%EC%97%B0-%EC%98%81%EC%83%81)
+- 프로젝트 진행 과정에 대한 내용이 궁금하다. 👉[Moodbook 기술 블로그](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%92%BB--Moodbook-%EA%B8%B0%EC%88%A0-%EB%B8%94%EB%A1%9C%EA%B7%B8)
 - Moodbook의 핵심 기술이 궁금하다. 👉 [핵심 기술 정보 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook%EC%9D%98-%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0)
 - CI/CD 구성 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%8F%97%EF%B8%8F--Moodbook-CI%E2%80%90CD)
 - ERD와 DB 정보에 대해 궁금하다. 👉 [ERD 정보 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/%F0%9F%93%9A-ERD-%EC%A0%95%EB%B3%B4)
