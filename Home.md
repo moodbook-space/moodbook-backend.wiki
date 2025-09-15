@@ -33,7 +33,7 @@
 <br/>
 
 ## 🗂 더 알아보고 싶은 내용이 있다면?
-- moodbook backend 리포지토리. 👉 [moodbook-repository](https://github.com/moodbook-space/moodbook-backend)
+- moodbook backend 리포지토리. 👉 [moodbook-backend-repository 바로가기](https://github.com/moodbook-space/moodbook-backend)
 - 협업 방식을 알고 싶다. 👉 [협업 가이드 바로가기](https://github.com/codesche)
 - 도메인별 API 상세정보가 궁금하다. 👉 [Moodbook API 문서 바로가기](https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c)
 - 도메인별 아키텍처와 동작 흐름이 궁금하다. 👉[도메인별 아키텍처 & 동작 흐름 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/Moodbook-%EB%8F%84%EB%A9%94%EC%9D%B8%EB%B3%84-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%EC%99%80-%EB%8F%99%EC%9E%91-%ED%9D%90%EB%A6%84)
