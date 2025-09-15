@@ -16,6 +16,6 @@ Moodbook은 여러 차례의 트러블슈팅 과정을 통해 실시간성, 확�
 |**⛅️ AWS에서 ELK + Grafana + Prometheus 배포**|https://codesche.oopy.io/238de3f7-e3a8-803c-b23a-fdefe1262771|
 |**📃 API 명세서**|https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c|
 |**⛅️ EC2 환경에서 Jenkins CI/CD 구축**|https://codesche.oopy.io/261de3f7-e3a8-80fe-b719-dc2ba5474c9b|
-|**🚙 Moodbook 개발자취**|https://chisel-girdle-b92.notion.site/2025-07-17-232d2cee333480c6aaadc971ae3ee811|
+|**🚙 개발 자취**|https://chisel-girdle-b92.notion.site/2025-07-17-232d2cee333480c6aaadc971ae3ee811|
 
  
