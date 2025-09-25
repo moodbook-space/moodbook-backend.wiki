@@ -34,6 +34,7 @@
 
 ## 🗂 더 알아보고 싶은 내용이 있다면?
 - moodbook backend 리포지토리. 👉 [moodbook 리포지토리 바로가기](https://github.com/moodbook-space/moodbook-backend)
+- Moodbook 프로젝트 Demo 실행방법. 👉 [MoodBook 프로젝트 요약 및 Demo 실행방법](https://github.com/moodbook-space/moodbook-backend/wiki/MoodBook-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%9A%94%EC%95%BD-%EB%B0%8F-Demo-%EC%8B%A4%ED%96%89%EB%B0%A9%EB%B2%95)
 - 협업 방식을 알고 싶다. 👉 [협업 가이드 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%93%9C-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C)
 - Moodbook의 Github Project. 👉 [Github Project 바로가기](https://github.com/orgs/moodbook-space/projects/6/views/7)
 - 도메인별 API 상세정보가 궁금하다. 👉 [Moodbook API 문서 바로가기](https://documenter.getpostman.com/view/31353886/2sB34mhxma#8b0aed3b-14db-4dac-a541-a902374c5d2c)
@@ -45,4 +46,3 @@
 - CI/CD 구성 절차가 궁금하다. 👉 [CI-CD 구성 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%8F%97%EF%B8%8F--Moodbook-CI%E2%80%90CD)
 - ERD와 DB 정보에 대해 궁금하다. 👉 [ERD 정보 바로가기](https://github.com/DungeonTalk/dungeontalk-backend/wiki/%F0%9F%93%9A-ERD-%EC%A0%95%EB%B3%B4)
 - 트러블 슈팅에 대한 내용이 궁금하다. 👉 [트러블 슈팅 바로가기](https://github.com/moodbook-space/moodbook-backend/wiki/%F0%9F%91%A8%F0%9F%8F%BB%E2%80%8D%F0%9F%94%A7-MoodBook-%ED%8A%B8%EB%9F%AC%EB%B8%94-%EC%8A%88%ED%8C%85-&-%ED%9A%8C%EA%B3%A0)
-
