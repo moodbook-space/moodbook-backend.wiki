@@ -41,6 +41,45 @@ Chunk-Oriented Processing 방식을 적용해 알라딘의 OpenAPI 데이터를 
 
 <img width="978" height="446" alt="image" src="https://github.com/user-attachments/assets/95b3b48e-6e50-4ebd-9b63-d84432db2cc8" />
 
+```java
+/**
+   * Recommendation (기준: 알라딘 평점순 - 높은 순으로)
+   **/
+  @Override
+  @Transactional(readOnly = true)
+  public Page<BookResponse> getRecommendedBooks(Pageable pageable, Long memberId) {
+    QBook book = QBook.book;
+
+    // 로그인 안 한 경우 처리
+    if (memberId == null) {
+      throw BaseException.UNAUTHORIZED_ACCESS;
+    }
+
+    List<Book> content = queryFactory
+        .selectFrom(book)
+        .leftJoin(book.bookCount).fetchJoin()
+        .orderBy(
+            book.reputation.desc().nullsLast(),         // 1차 정렬: 평점
+            book.createdAt.desc()                       // 2차 정렬: 생성일
+        )
+        .offset(pageable.getOffset())
+        .limit(pageable.getPageSize())
+        .fetch();
+
+    // count 쿼리 생략 시에도 동작은 가능하지만 정확한 totalCount가 필요하면 아래 포함
+    Long total = queryFactory
+        .select(book.count())
+        .from(book)
+        .fetchOne();
+
+    return PageableExecutionUtils.getPage(
+        content.stream().map(BookResponse::from).toList(),
+        pageable,
+        () -> total != null ? total : 0L
+    );
+  }
+```
+
 ### 문제 및 접근방식
 - 회원별 최근 조회한 도서를 불러올 때 Book(도서)과, BookCount(책 조회 수) 연관 엔티티가  지연 로딩으로 인해 N+1 쿼리 발생
 - 도서 1개 조회 시 Review/Count 등 추가 쿼리 발생하여 쿼리 수가 급증하여 성능 저하 발생
